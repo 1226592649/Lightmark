@@ -133,6 +133,7 @@ function packageSite(state, preview = false) {
     if (featured) project.picks.push(id)
     const info = (project.assets[id] = {
       title: name,
+      framing: item.framing,
       thumbWidth,
       orbit,
       walk,
@@ -223,6 +224,11 @@ async function readProject(file) {
   project.items = []
   for (const item of raw.items) {
     const row = { id: item.id }
+    if (item.framing)
+      row.framing = {
+        desktop: framingFor(item, 'desktop', project.focus),
+        mobile: framingFor(item, 'mobile', project.focus),
+      }
     if (
       typeof row.id !== 'string' ||
       !/^m[a-f0-9]{16}$/.test(row.id) ||

@@ -3,8 +3,11 @@ import assert from 'node:assert/strict'
 import vm from 'node:vm'
 import { readFileSync } from 'node:fs'
 const read = (name) => readFileSync(new URL('../' + name, import.meta.url), 'utf8')
-const { saveProject, readProject, zipFiles, packageSite } = vm.runInNewContext(
-  read('studio/pack.js') + '\n;({saveProject,readProject,zipFiles,packageSite})',
+const { saveProject, readProject, zipFiles, packageSite, framingFor } = vm.runInNewContext(
+  read('src/framing.js') +
+    '\n;' +
+    read('studio/pack.js') +
+    '\n;({saveProject,readProject,zipFiles,packageSite,framingFor})',
   {
     Blob,
     TextEncoder,
@@ -73,4 +76,20 @@ test('ZIP header, standard CRC32 test vector, central directory and footer', asy
   assert.equal(u32(14), 0xcbf43926)
   assert.equal(u32(d.byteLength - 22), 0x06054b50)
   assert.equal(u32(u32(d.byteLength - 6)), 0x02014b50)
+})
+
+test('old projects, independent framing and bounded values', async () => {
+  const s = draft()
+  s.focus = 27
+  const item = s.items[0]
+  assert.equal(framingFor(item, 'desktop', s.focus).x, 27)
+  item.framing = { desktop: { x: 32, y: 66, zoom: 1.4 }, mobile: { x: 1000, y: -50, zoom: 5 } }
+  const restored = await readProject(saveProject(s))
+  assert.equal(restored.items[0].framing.desktop.x, 32)
+  assert.equal(restored.items[0].framing.mobile.y, 0)
+  const { files } = packageSite(restored)
+  const payload = await files.get('collection.js').text()
+  const first = JSON.parse(payload.slice(payload.indexOf('{'), payload.lastIndexOf('}') + 1)).assets[item.id]
+  assert.deepEqual(first.framing.mobile, { x: 100, y: 0, zoom: 2 })
+  assert.deepEqual(first.framing.desktop, item.framing.desktop)
 })

@@ -14,7 +14,12 @@
 <div class="pair"><label>站名<input id="brand" maxlength="8"></label><label>作者<input id="author" maxlength="24"></label></div>
 <label>首页大字<input id="headline" maxlength="28"></label>
 <label>关于我<textarea rows="3" id="introText" maxlength="420"></textarea></label>
-<label>封面取景 <output id="level"></output><input type="range" min="0" max="100" id="focus"></label>
+<section class="framer" aria-labelledby="cropLabel">
+<div class="cropRow"><strong id="cropLabel">电脑封面取景</strong><span id="cropMode" hidden><button id="cropStill" type="button">照片</button><button id="cropMotion" type="button">视频</button></span><button type="button" id="cropReset">重置</button></div>
+<div class="cropMat"><div id="cropSource" role="group" tabindex="0" aria-label="用方向键移动取景框，按住 Shift 加快"><img alt="" id="cropPhoto" draggable="false"><b id="selection"></b></div></div>
+<div class="cropRow"><span id="cropHint">拖动亮框调整构图</span><output id="level" for="cropZoom"></output></div>
+<input id="cropZoom" type="range" min="100" max="200" value="100" aria-label="取景放大倍率">
+</section>
 <label class="color">强调色<input type="color" id="accent" value="#dfff80"></label>
 <label>页尾版权说明<input id="rights" maxlength="110"></label>
 <label class="row"><input type="checkbox" id="protect">限制常用下载入口</label>

@@ -7,13 +7,14 @@ const read = (f) => readFileSync(resolve(root, f), 'utf8')
 const assets = {
   page: read('src/page.html'),
   style: read('src/style.css'),
-  player: ['vendor/qrcode.js', 'src/pano.js', 'src/app.js'].map(read).join('\n;\n'),
+  player: ['vendor/qrcode.js', 'src/framing.js', 'src/pano.js', 'src/app.js'].map(read).join('\n;\n'),
   license: read('LICENSE') + '\n' + read('vendor/LICENSE.txt'),
 }
 const bundle = [
   '"use strict"',
   'const LIGHTMARK=' + JSON.stringify(assets),
-  ...['pack', 'media', 'main'].map((name) => read('studio/' + name + '.js')),
+  read('src/framing.js'),
+  ...['pack', 'media', 'main', 'crop'].map((name) => read('studio/' + name + '.js')),
 ].join('\n;\n')
 const html = read('studio/index.html')
   .replace('/*STYLE*/', () => read('studio/ui.css'))

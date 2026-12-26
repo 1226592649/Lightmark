@@ -23,7 +23,7 @@ let demo = true,
   notice,
   cardLinks = []
 const frame = document.querySelector('iframe')
-const fields = ['brand', 'author', 'headline', 'introText', 'focus', 'accent', 'rights', 'protect']
+const fields = ['brand', 'author', 'headline', 'introText', 'accent', 'rights', 'protect']
 function toast(message, ms = 3400) {
   clearTimeout(notice)
   $('toast').textContent = message
@@ -58,6 +58,7 @@ function sizeFrame() {
   const height = device === 'mobile' ? 844 : Math.round(Math.max(720, Math.min(920, (b * width) / a)))
   frame.width = width
   frame.height = height
+  cropPreview()
   frame.style.transform = 'translate(-50%,-50%) scale(' + Math.min(a / width, b / height) + ')'
 }
 new ResizeObserver(sizeFrame).observe($('stage'))
@@ -73,9 +74,9 @@ function redraw() {
   $('stats').textContent =
     state.items.length + ' 件作品  ·  ' + new Set(state.items.map((i) => i.group)).size + ' 个系列'
   $('mode').textContent = demo ? '示例预览' : '实时预览'
-  $('level').textContent = state.focus + '%'
 }
 function populate() {
+  cropVideo = !!clipForDevice()
   for (const id of fields) $(id)[id === 'protect' ? 'checked' : 'value'] = state[id]
   redraw()
   cards()
@@ -83,22 +84,18 @@ function populate() {
 for (const id of fields)
   $(id).oninput = () => {
     const v = $(id)
-    state[id] = id === 'protect' ? v.checked : id === 'focus' ? Number(v.value) : v.value
-    $('level').textContent = state.focus + '%'
+    state[id] = id === 'protect' ? v.checked : v.value
     dirty = true
     clearTimeout(timer)
-    if (id === 'focus') {
-      frame.contentDocument?.querySelector('#intro')?.style.setProperty('--focus', v.value + '%')
-      if (frame.contentDocument?.querySelector('#dawn'))
-        frame.contentDocument.querySelector('#dawn').style.objectPosition = v.value + '% 50%'
-    }
     timer = setTimeout(redraw, 440)
   }
 for (const id of ['desktop', 'mobile'])
   $(id).onclick = () => {
     device = id
+    cropVideo = !!clipForDevice()
     for (const d of ['desktop', 'mobile']) $(d).setAttribute('aria-pressed', d === device)
     sizeFrame()
+    requestAnimationFrame(() => syncCrop(true))
   }
 function showFull(value) {
   document.body.classList.toggle('expanded', value)
@@ -181,6 +178,7 @@ function cards() {
     btn.onclick = () => edit(i)
     $('list').append(btn)
   })
+  cropPreview()
 }
 const names = ['title', 'group', 'area', 'year', 'alt']
 const switches = ['featured', 'orbit', 'walk', 'pano', 'loop']
@@ -224,9 +222,11 @@ $('edit').onclose = async () => {
       if ($(k).checked) state[k] = i
       else if (state[k] === i) state[k] = -1
     }
+    cropVideo = !!clipForDevice() && (item.movie || state.cover !== i)
     item.group ||= '作品'
     item.title ||= '未命名'
-    if (op === 'back' || op === 'next') move(i, i + (op === 'next' ? 1 : -1))
+    if ((op === 'back' && i > 0) || (op === 'next' && i < state.items.length - 1))
+      return move(i, i + (op === 'next' ? 1 : -1))
   }
   dirty = true
   redraw()

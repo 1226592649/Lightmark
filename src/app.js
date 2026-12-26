@@ -26,7 +26,32 @@ const pano = (id) => assets[id]?.pano
 const hero = document.querySelector('#intro')
 const dawn = document.querySelector('#dawn')
 document.documentElement.style.setProperty('--lime', project.accent)
-hero.style.setProperty('--focus', project.focus + '%')
+const smallScreen = matchMedia(
+  '(max-width: 767px), (max-width: 1024px) and (orientation: portrait), (pointer: coarse) and (max-height: 550px) and (max-width: 1100px)',
+)
+function placeOpening() {
+  const device = smallScreen.matches ? 'mobile' : 'desktop'
+  const place = (id, el) => {
+    const { x, y, zoom } = framingFor(assets[id], device, project.focus)
+    el.style.objectPosition = x + '% ' + y + '%'
+    el.style.transformOrigin = el.style.objectPosition
+    el.style.scale = String(zoom)
+  }
+  for (const img of hero.querySelectorAll('.skyline')) place(cover, img)
+  place(project[smallScreen.matches ? 'portrait' : 'wide'], dawn)
+}
+smallScreen.addEventListener('change', placeOpening)
+placeOpening()
+if (location.protocol === 'about:') {
+  // Only the embedded, local editing surface receives interactive crop updates.
+  addEventListener('lightmark-framing', ({ detail: { id, device, position } }) => {
+    if (!Object.hasOwn(assets, id) || !['desktop', 'mobile'].includes(device)) return
+    assets[id].framing ??= {}
+    assets[id].framing[device] = position
+    placeOpening()
+  })
+}
+
 for (const id of opening.slice(0, 3)) {
   const im = new Image()
   im.alt = ''
@@ -125,6 +150,7 @@ function syncScreen() {
   label(screenButton, active ? '退出全屏' : '全屏浏览', active ? 'shrink' : 'expand')
 }
 screenButton.onclick = async () => {
+  menu(false)
   try {
     if (document.fullscreenElement || document.webkitFullscreenElement)
       await (document.exitFullscreen || document.webkitExitFullscreen).call(document)
@@ -1640,9 +1666,7 @@ function prepareIntro() {
     back = $('#to-dawn'),
     bar = $('.time-line'),
     photo = hit.onclick
-  const compact = matchMedia(
-    '(max-width: 767px), (max-width: 1024px) and (orientation: portrait), (pointer: coarse) and (max-height: 550px) and (max-width: 1100px)',
-  )
+  const compact = smallScreen
   const vertical = matchMedia('(orientation: portrait)')
   const title = $('.intro-tools .readout strong'),
     desktopTitle = title.textContent
@@ -1759,8 +1783,7 @@ function prepareIntro() {
         }
         img.src = poster
       }
-      const pos = (phone ? v.dataset.phonePosition : intro.dataset.position) || 50
-      v.style.objectPosition = project.focus + '% 50%'
+      placeOpening()
       title.textContent = phone ? v.dataset.phoneTitle : desktopTitle
       v.setAttribute('aria-label', title.textContent + '，无声开场')
     }

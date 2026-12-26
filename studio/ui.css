@@ -428,3 +428,94 @@ body.expanded .previewNav {
 body.expanded .legend {
   display: none;
 }
+
+.framer {
+  border-block: 1px solid var(--line);
+  padding: 12px 0 8px;
+  margin-top: 15px;
+}
+.cropRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  gap: 4px;
+  color: var(--grey);
+}
+.cropRow strong {
+  font-size: 13px;
+  font-weight: 500;
+  color: #eaece6;
+}
+.cropRow button {
+  border: 0;
+  background: transparent;
+  color: var(--grey);
+  font-size: 12px;
+  padding: 3px 7px;
+}
+.cropRow button:hover,
+.cropRow button[aria-pressed='true'] {
+  color: var(--lime);
+  background: #ffffff11;
+}
+#cropReset {
+  color: #c9c9c9;
+}
+.cropMat {
+  display: grid;
+  place-items: center;
+  margin: 8px 0;
+  background: #0d0f10;
+  min-height: 84px;
+  border-radius: 8px;
+}
+#cropSource {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+  outline-color: var(--lime);
+}
+#cropPhoto {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+#selection {
+  position: absolute;
+  border: 1.5px solid var(--lime);
+  box-shadow: 0 0 0 800px #090b0eb3;
+  cursor: grab;
+}
+#selection:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, transparent calc(100% - 1px), #fff6 0) 0 0/33.333% 100%,
+    linear-gradient(to bottom, transparent calc(100% - 1px), #fff6 0) 0 0/100% 33.333%;
+  opacity: 0.32;
+}
+#cropSource:focus-visible #selection:before,
+#cropSource.moving #selection:before {
+  opacity: 1;
+}
+#cropSource.moving #selection {
+  cursor: grabbing;
+}
+#cropZoom {
+  margin: 4px 0;
+  cursor: ew-resize;
+}
+@media (max-width: 800px) {
+  .cropMat {
+    padding-block: 8px;
+  }
+  #cropSource {
+    max-width: 90%;
+  }
+}
