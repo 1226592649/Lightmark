@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lightmark · 以光为记"
+  short_description: "使用本地照片和短片搭建个人摄影网站，预览手机版并导出独立网页"
+  default_prompt: "请用 $lightmark 帮我把授权的照片整理成个人作品集，预览电脑与手机效果并导出网站。"

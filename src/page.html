@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#231b15">
+<title>%%TITLE%%</title>
+<meta name="description" content="%%INTRO%%">
+<meta property="og:type" content="website">
+<meta property="og:title" content="%%TITLE%%">
+<meta property="og:description" content="%%INTRO%%">
+<link rel="icon" href="%%LOGO%%" type="image/svg+xml">
+<link rel="stylesheet" href="%%STYLE%%">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.6"></circle><path d="M16.2 16.2 21.4 21.4"></path></symbol><symbol id="settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"></circle><path d="M11 11h1v5h1M12 7.6v.3"></path></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"></path></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M9 21v-6H3m12 6v-6h6"></path></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M15.5 4 7.5 12l8 8"></path></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m8.5 4 8 8-8 8"></path></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"></path></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.2v17.6L21 12z"></path></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.6" d="M7.5 4v16m9-16v16"></path></symbol>
+<symbol id="live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.4" stroke-dasharray="0.65 2.63" stroke-linecap="round"></circle><circle cx="12" cy="12" r="7.2"></circle><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"></circle></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"></path></symbol>
+<symbol id="dense" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M2 2h5v5H2zm7.5 0h5v5h-5zM17 2h5v5h-5zM2 9.5h5v5H2zm7.5 0h5v5h-5zm7.5 0h5v5h-5zM2 17h5v5H2zm7.5 0h5v5h-5zm7.5 0h5v5h-5z"></path></symbol>
+<symbol id="menu" viewBox="0 0 26 20"><path d="M1 6h24M1 14h24"></path></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.25" cy="10.25" r="7.5"></circle><path d="M16 16l6 6M6.5 10.25H14m-3.75-3.75V14"></path></symbol>
+<symbol id="unzoom" viewBox="0 0 24 24"><circle cx="10.25" cy="10.25" r="7.5"></circle><path d="M16 16l6 6M6.5 10.25H14"></path></symbol>
+</svg>
+<header id="mast" class="top">
+ <a class="brand" href="#intro" aria-label="%%AUTHOR%% 首页"><img src="%%LOGO%%" alt="">%%BRAND%%</a>
+ <nav id="nav" aria-label="主导航"><a href="#intro" class="selected">首页</a><a href="#home">精选</a><a href="#orbit">影像星球</a><a href="#works">作品集</a><a href="#motion">放映室</a><button data-info="">关于</button></nav>
+ <div class="top-tools"><button class="icon" id="search" title="搜索作品" aria-label="搜索作品"><svg><use href="#find"></use></svg></button><button class="icon" id="screen" aria-label="全屏浏览" title="全屏浏览"><svg><use href="#expand"></use></svg></button><button class="icon" id="shareSite" title="分享作品集" aria-label="打开分享二维码" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM6.5 6v1M17.5 6v1M6.5 17v1M14 14h3v3h4M14 17v4h3M21 14v.5M21 20v1"/></svg></button><button class="icon" id="menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="展开菜单"><svg><use href="#menu"></use></svg></button></div>
+</header>
+<main>
+ <section id="intro" aria-label="%%TITLE%%" style="--cover-preview:url('%%POSTER%%')">
+ <div class="reel" hidden><video id="dawn" muted loop playsinline preload="none" aria-label="开场视频"></video></div>
+ <div class="scenery">
+  <img class="skyline" src="%%COVER%%" alt="%%ALT%%" fetchpriority="high">
+  <h1 class="monument">%%HEADLINE%%</h1>
+  <img class="skyline ridge" src="%%COVER%%" alt="" aria-hidden="true">
+ </div>
+ <button class="cover-focus" aria-label="查看封面" data-photo="查看封面"></button>
+  <div class="cover-bottom">
+    <div class="intro-tools" hidden><button id="watch" class="focus-ring" aria-label="播放开场"><svg><use href="#play"></use></svg></button><span class="readout"><strong>开场</strong><button id="change-scene" type="button">查看静态封面 ↗</button></span></div><button id="open-mountain" aria-label="查看封面">
+     <span class="focus-ring"><svg aria-hidden="true"><use href="#expand"></use></svg></span>
+     <span class="readout"><strong>%%NAME%%</strong><small>查看完整封面</small></span>
+    </button>
+    <a class="descend" href="#home" aria-label="向下浏览精选作品"><svg viewBox="0 0 26 28"><path d="M13 1v24M4 16l9 9 9-9"></path></svg></a>
+    <a href="#works" class="archive-shortcut">
+     <span class="readout"><strong>作品集 <svg viewBox="0 0 18 18"><path d="M3 15 15 3M3 3h12v12"></path></svg></strong><small id="edition"></small></span>
+     <span class="prints" aria-hidden="true"></span>
+    </a>
+  <button id="to-dawn" hidden="">播放开场 ↗</button></div>
+ <div class="time-line" aria-hidden="true"></div></section>
+
+ <section id="home" aria-label="精选作品">
+  <div class="light" aria-hidden="true"></div>
+  <div class="nameband">
+    <div class="genres" role="group" aria-label="精选作品分类">
+     <button data-genre="all" aria-pressed="true">精选</button><button data-genre="photo">摄影</button><button data-genre="loop">动态</button><button data-genre="film">短片</button>
+    </div>
+    <h2 class="selected-title">Selected <em>Works</em></h2>
+    <div class="issue"><span>%%BRAND%%</span><small>拖动浏览</small></div>
+  </div>
+  <div id="deck" aria-label="拖动浏览精选，点开查看完整作品"></div>
+  <div class="controls">
+   <button id="current" aria-label="打开当前作品"><span id="order"></span><span class="details"><small></small><b></b></span><svg><use href="#expand"></use></svg></button>
+   <div id="strip" aria-label="精选缩略图"></div>
+   <div class="transport"><button class="icon" id="prev" aria-label="上一件"><svg><use href="#left"></use></svg></button><button id="auto" class="icon" aria-label="自动播放"><svg><use href="#play"></use></svg></button><button class="icon" id="next" aria-label="下一件"><svg><use href="#right"></use></svg></button></div>
+  </div>
+ </section>
+ <section id="library">
+   <div class="lib-head">
+    <h2 id="lib-title">影像星球</h2>
+    <nav class="views" aria-label="选择浏览视图">
+     <a href="#orbit" class="selected"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><ellipse cx="12" cy="12" rx="12" ry="3.5" transform="rotate(-28 12 12)"></ellipse></svg>星球</a>
+     <a href="#works" id="album"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h8l2 2 2-2h8v16h-8l-2 1-2-1H2zM12 6v15"></path></svg>画册</a>
+     <button id="mosaic" aria-pressed="false"><svg><use href="#grid"></use></svg>网格</button>
+    </nav>
+   </div>
+   <div id="planet">
+    <div id="cosmos" role="group" aria-label="拖动旋转照片球，点击照片可查看大图">
+     <div class="celestial" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+     <div id="sphere"></div>
+     <svg class="orbit-path" viewBox="0 0 1000 400" aria-hidden="true"><ellipse cx="500" cy="200" rx="493" ry="126" transform="rotate(-8 500 200)"></ellipse><circle cx="983" cy="114" r="4.2"></circle></svg>
+    </div>
+    <div class="planet-bar"><span>拖动旋转 · 点击查看</span><span id="orbit-caption"></span><button id="spin" aria-label="暂停旋转"></button></div>
+   </div>
+   <section id="walk" aria-label="摄影作品" hidden="">
+    <div class="print-heading"><h3>沿途</h3><span>Photographs</span><a href="#works">全部作品 ↗</a></div>
+    <div id="exhibit"></div>
+    <div class="print-tail"><span id="print-count"></span><button id="more-prints" type="button"></button><a href="#orbit">回到星球 ↑</a></div>
+   </section>
+
+   <div id="plane" hidden="">
+        <nav class="filters" aria-label="筛选系列"></nav>
+    <div class="finder">
+     <label class="lookup"><svg><use href="#find"></use></svg><input type="search" id="query" placeholder="搜索作品、系列或地点" aria-label="搜索作品、系列或地点" autocomplete="off"></label>
+     <div class="refine">
+       <select id="shape" aria-label="画幅"><option value="">画幅</option><option value="wide">横幅</option><option value="tall">竖幅</option></select>
+       <select id="kind" aria-label="类型"><option value="">类型</option><option value="photo">照片</option><option value="loop">动态</option><option value="film">短片</option></select>
+       <select id="year" aria-label="年份"><option value="">年份</option></select>
+     </div>
+     <button id="reset" hidden="">清除筛选</button><span id="total" aria-live="polite"></span>
+    </div>
+    <div class="no-results" hidden=""><p>没有符合条件的作品</p><button>查看全部作品</button></div>
+    <div id="gallery"></div>
+
+   </div>
+ </section>
+ <section id="motion" aria-label="放映室">
+  <div class="lib-head"><h2>放映室</h2><div class="filmfilters" role="group" aria-label="媒体类型"><button data-mode="all" aria-pressed="true">全部</button><button data-mode="film">短片</button><button data-mode="loop">动态</button></div></div>
+  <div class="theater">
+   <div id="monitor"><video playsinline="" webkit-playsinline="" muted="" controls="" preload="none"></video><div class="playing"><h3></h3><span></span><button class="icon" aria-label="在大屏中播放"><svg><use href="#expand"></use></svg></button></div></div>
+   <div id="queue"></div>
+  </div>
+ </section>
+ <footer><a class="brand" href="#intro"><img src="%%LOGO%%" alt="">%%BRAND%%</a><span id="rights"><b>© %%AUTHOR%%</b>%%COPYRIGHT%%</span><a href="#intro">回到顶部</a></footer>
+</main>
+
+<dialog id="viewer" aria-label="放映厅">
+  <div class="viewer-top"><div class="position"></div>
+   <div><button id="quiet" aria-pressed="false" title="隐藏界面，点击画面恢复">纯享</button><button class="icon" id="facts" aria-label="拍摄信息" aria-expanded="false" aria-controls="record" title="拍摄信息"><svg><use href="#settings"></use></svg></button><button class="icon" id="zoom-toggle" aria-label="放大照片"><svg><use href="#zoom"></use></svg></button>
+    <button class="icon" id="close-view" aria-label="关闭" autofocus=""><svg><use href="#close"></use></svg></button></div>
+  </div>
+  <div class="stage"></div>
+  <button id="return-ui" hidden="" aria-label="退出纯享"></button>
+  <button class="icon back" aria-label="上一件作品"><svg><use href="#left"></use></svg></button>
+  <button class="icon forward" aria-label="下一件作品"><svg><use href="#right"></use></svg></button>
+  <aside id="record" hidden=""></aside>
+  <div class="credit" aria-live="polite"></div>
+</dialog>
+<dialog id="info" aria-labelledby="info-title">
+ <button class="icon" aria-label="关闭" autofocus=""><svg><use href="#close"></use></svg></button>
+ <img class="about-pic" src="%%POSTER%%" alt="%%ALT%%" loading="lazy">
+ <div class="story"><div class="eyebrow" lang="en">About the artist</div>
+ <h2 id="info-title">%%AUTHOR%%</h2><p>%%INTRO%%</p></div>
+</dialog>
+
+
+<script src="%%CONFIG%%"></script>
+<script src="%%PLAYER%%"></script>
+</body></html>

@@ -1,0 +1,17 @@
+.DS_Store
+*.zip
+*.lightmark
+node_modules/
+media/
+thumb/
+.env*
+*.mp4
+*.mov
+*.jpg
+*.jpeg
+*.webp
+*.dng
+*.arw
+*.cr3
+*.nef
+*.heic

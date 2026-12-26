@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lightmark · 以光为记</title>
+<style>/*STYLE*/</style></head>
+<body>
+<header><div class="word"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#e0fc87" d="M0 0H40L30 10H0Z"/><path fill="white" d="M0 15H25L15 25H0ZM0 30H40V40H0Z"/></svg>Lightmark <span>以光为记</span></div>
+<nav><button id="openProject">打开工程</button><button id="save">保存工程</button><button class="action" id="export">导出网站 ↗</button></nav></header>
+<main>
+<aside>
+<div id="tabs"><button id="site" aria-pressed="true">网站设置</button><button id="work" aria-pressed="false">我的作品 <span id="total"></span></button></div>
+<div id="settings">
+<p class="note" id="sample">正在预览示例。加入你的第一张照片后，示例图会自动退出。</p>
+<button class="drop" id="importMain">＋ 选择照片或视频<small>也可以直接拖到这里</small></button>
+<div class="pair"><label>站名<input id="brand" maxlength="8"></label><label>作者<input id="author" maxlength="24"></label></div>
+<label>首页大字<input id="headline" maxlength="28"></label>
+<label>关于我<textarea rows="3" id="introText" maxlength="420"></textarea></label>
+<label>封面取景 <output id="level"></output><input type="range" min="0" max="100" id="focus"></label>
+<label class="color">强调色<input type="color" id="accent" value="#dfff80"></label>
+<label>页尾版权说明<input id="rights" maxlength="110"></label>
+<label class="row"><input type="checkbox" id="protect">限制常用下载入口</label>
+<p class="note">导出前请检查署名、简介和作品。网页防护无法阻止截屏和提取资源。</p>
+</div>
+<div id="library" hidden>
+<button class="drop" id="importMore">＋ 添加作品</button>
+<p class="note">点作品改名、选封面或指定展示位置。拖动调整顺序。</p>
+<div id="list"></div>
+</div>
+</aside>
+<section class="workspace">
+<div class="previewNav"><span id="mode">实时预览</span><div><button aria-pressed="true" id="desktop">电脑</button><button aria-pressed="false" id="mobile">手机</button></div><button id="full">大屏预览 ↗</button></div>
+<div id="stage"><iframe title="网站预览" allow="fullscreen; autoplay"></iframe></div>
+<div class="legend"><span id="stats"></span><span>仅在本机处理</span></div>
+</section>
+</main>
+<dialog id="edit"><form method="dialog"><h2>编辑作品 <button value="cancel" aria-label="关闭">×</button></h2>
+<img id="inspect" alt="">
+<label>作品名<input id="title" maxlength="70"></label>
+<div class="pair"><label>系列<input id="group" maxlength="28" list="series"><datalist id="series"></datalist></label><label>拍摄地<input id="area" maxlength="35"></label></div>
+<div class="pair"><label>年份<input id="year" type="text" inputmode="numeric" maxlength="4"></label><label>画面描述<input id="alt" maxlength="220"></label></div>
+<div class="choices"><label><input type="checkbox" id="featured">精选</label>
+<label data-image><input type="checkbox" id="cover">静态封面</label><label data-image><input type="checkbox" id="orbit">影像星球</label>
+<label data-image><input type="checkbox" id="walk">沿途</label><label data-image><input type="checkbox" id="pano">360° 全景</label>
+<label data-video><input type="checkbox" id="wide">电脑开场</label><label data-video><input type="checkbox" id="portrait">手机开场</label><label data-video><input type="checkbox" id="loop">循环动态</label>
+</div>
+<div class="dialogActions"><button value="remove" class="warn">移除</button><button value="back">前移</button><button value="next">后移</button><button class="action" value="apply" type="submit">完成</button></div>
+</form></dialog>
+<dialog id="confirm"><form method="dialog"><h2 id="topic">导出网站</h2><p id="detail"></p><div class="dialogActions"><button value="cancel">取消</button><button class="action" id="yes" value="ok">继续</button></div></form></dialog>
+<div id="toast" hidden role="status"></div>
+<input type="file" id="files" multiple accept="image/jpeg,image/png,image/webp,image/avif,video/mp4" hidden>
+<input type="file" id="project" accept=".lightmark" hidden>
+<script>/*BUNDLE*/</script>
+</body></html>
